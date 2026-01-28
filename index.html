@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX SENSI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#000;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* FUNDO VIVO */
+.bg-blush{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,0,0,.35),transparent 50%),
+    radial-gradient(circle at 80% 70%,rgba(255,0,0,.25),transparent 55%),
+    radial-gradient(circle at 50% 50%,rgba(255,60,60,.15),transparent 65%);
+  animation:blushMove 16s linear infinite;
+  z-index:-3;
+}
+@keyframes blushMove{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-25px,20px)}
+  50%{transform:translate(20px,-25px)}
+  75%{transform:translate(-15px,-10px)}
+  100%{transform:translate(0,0)}
+}
+
+/* RAIOS ⚡ */
+.lightning{
+  position:fixed;
+  top:-20%;
+  width:3px;
+  height:140%;
+  background:linear-gradient(to bottom,transparent,#ff3b3b,#ff0000,transparent);
+  opacity:0;
+  animation:lightning 3.5s infinite;
+  z-index:-2;
+}
+.lightning:nth-child(2){left:20%;animation-delay:1s}
+.lightning:nth-child(3){left:55%;animation-delay:2.2s}
+.lightning:nth-child(4){left:80%;animation-delay:.6s}
+
+@keyframes lightning{
+  0%,85%,100%{opacity:0}
+  86%{opacity:1;transform:translateX(-5px)}
+  90%{opacity:.8;transform:translateX(5px)}
+}
+
+/* TELAS */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.8s ease;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.96);
+}
+
+/* LOGIN */
+.login-box{
+  width:90%;
+  max-width:420px;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(14px);
+  border:2px solid rgba(255,0,0,.9);
+  border-radius:26px;
+  padding:40px 28px;
+  text-align:center;
+  box-shadow:0 0 45px rgba(255,0,0,.6);
+  animation:loginIn 1.4s ease;
+}
+@keyframes loginIn{
+  from{opacity:0;transform:scale(.9) translateY(40px)}
+  to{opacity:1;transform:none}
+}
+
+.logo{
+  font-size:52px;
+  font-weight:800;
+  color:#ff1a1a;
+  text-shadow:0 0 8px #ff0000,0 0 18px rgba(255,0,0,.8);
+  margin-bottom:6px;
+  animation:logoPulse 3s infinite alternate;
+}
+@keyframes logoPulse{
+  from{filter:drop-shadow(0 0 6px red)}
+  to{filter:drop-shadow(0 0 16px #ff2a2a)}
+}
+
+.sub{
+  font-size:14px;
+  letter-spacing:4px;
+  color:#ff5c5c;
+  margin-bottom:26px;
+}
+
+.input{
+  width:100%;
+  padding:22px;
+  font-size:20px;
+  text-align:center;
+  border-radius:20px;
+  border:2px solid red;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  margin-bottom:20px;
+}
+.input::placeholder{color:rgba(255,255,255,.75)}
+
+.btn{
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:24px;
+  font-size:18px;
+  font-weight:600;
+  background:linear-gradient(135deg,#ff0000,#8b0000);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,0,0,.8);
+  animation:btnPulse 1.8s infinite;
+}
+@keyframes btnPulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+.error{margin-top:14px;color:#ff4d4d;display:none}
+
+/* PAINEL */
+.panel{
+  width:100%;
+  max-width:520px;
+  padding:26px;
+  display:grid;
+  gap:18px;
+  animation:panelIn 1s ease;
+}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+
+.card{
+  background:rgba(0,0,0,.5);
+  border:2px solid rgba(255,0,0,.8);
+  border-radius:22px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(255,0,0,.5);
+  transition:.4s;
+}
+.card:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 40px rgba(255,0,0,.8);
+}
+.card h3{
+  color:#ff3b3b;
+  margin-bottom:10px;
+}
+.card p{
+  font-size:13px;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blush"></div>
+<div class="lightning"></div>
+<div class="lightning"></div>
+<div class="lightning"></div>
+
+<!-- LOGIN -->
+<div class="screen" id="loginScreen">
+  <div class="login-box">
+    <div class="logo">SANTX SENSI 🩸</div>
+    <div class="sub">AIM PRECISION</div>
+
+    <input id="senha" class="input" type="password" placeholder="DIGITE A SENHA">
+    <button class="btn" onclick="login()">ACESSAR SISTEMA</button>
+    <div class="error" id="erro">Senha incorreta</div>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="screen hidden" id="panelScreen">
+  <div class="panel">
+    <div class="card">
+      <h3>Sensi Recomendada pelo Sant</h3>
+      <p>Gera sensibilidade e botão de tiro recomendados</p>
+    </div>
+
+    <div class="card">
+      <h3>Gerador Inteligente de Sensi</h3>
+      <p>Sensi aleatória + botão de tiro + sangue</p>
+    </div>
+
+    <div class="card">
+      <h3>Aim Assist Pro</h3>
+      <p>Sensibilidade por arma + HeadTricking</p>
+    </div>
+
+    <div class="card">
+      <h3>Configurações Android</h3>
+      <p>DPI, animações, sensi e otimização</p>
+    </div>
+
+    <div class="card">
+      <h3>Configurações iPhone</h3>
+      <p>Ajustes internos + sensi equilibrada</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const SENHA="Santx10";
+let tentativas=0;
+
+function login(){
+  const s=document.getElementById("senha").value;
+  const erro=document.getElementById("erro");
+
+  if(s===SENHA){
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("panelScreen").classList.remove("hidden");
+  }else{
+    tentativas++;
+    erro.style.display="block";
+    if(tentativas>=5){
+      erro.innerText="Bloqueado por 30 minutos";
+    }
+  }
+}
+</script>
+
+</body>
+</html>
